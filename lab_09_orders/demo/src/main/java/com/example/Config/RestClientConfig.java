@@ -1,4 +1,4 @@
-package Config; // adjust to match your package & component scan
+package  com.example;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -11,7 +11,7 @@ public class RestClientConfig {
     @Bean
     public RestClient customerRestClient(
             RestClient.Builder builder,
-            @Value("${services.customer.base-url}") String baseUrl) {
+            @Value("${services.service-b.url}") String baseUrl) {
         return builder
                 .baseUrl(baseUrl)
                 .defaultHeader("Content-Type", "application/json")

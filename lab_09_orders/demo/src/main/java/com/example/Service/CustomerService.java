@@ -1,7 +1,6 @@
-package Service;
+package  com.example;
 
-import Model.Customer;
-import Repository.CustomerRepository;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;

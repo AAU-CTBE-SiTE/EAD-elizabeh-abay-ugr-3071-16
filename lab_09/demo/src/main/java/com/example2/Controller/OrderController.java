@@ -1,10 +1,10 @@
-package Controller;
+package com.example2;
+//package  com.example;
 
-import Model.Order;
-import Service.OrderService;
+
+
 import org.springframework.web.bind.annotation.*;
 
-import Service.OrderService;
 
 import java.util.List;
 
@@ -19,17 +19,17 @@ public class OrderController {
     }
 
     @GetMapping("/orders")
-    public List<Order> getOrders() {
+    public List<OrderVal> getOrders() {
         return orderService.getAllOrders();
     }
 
     @GetMapping("/orders/{id}")
-    public Order getOrder(@PathVariable int id) {
+    public OrderVal getOrder(@PathVariable int id) {
         return orderService.getOrderById(id);
     }
 
     @PostMapping("/orders")
-    public Order createOrder(@RequestBody Order orderInfo) {
+    public OrderVal createOrder(@RequestBody OrderVal orderInfo) {
         return orderService.createOrder(orderInfo);
     }
 
@@ -39,7 +39,7 @@ public class OrderController {
     }
 
     @PutMapping("/orders/{id}")
-    public boolean updateOrder(@PathVariable int id, @RequestBody Order newOrderData) {
+    public boolean updateOrder(@PathVariable int id, @RequestBody OrderVal newOrderData) {
         return orderService.updateOrder(id, newOrderData);
     }
 }

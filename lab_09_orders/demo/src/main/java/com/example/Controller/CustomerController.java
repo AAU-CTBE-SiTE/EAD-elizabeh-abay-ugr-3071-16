@@ -1,9 +1,9 @@
-package Controller;
+package  com.example;
 
 import java.util.List;
 
-import Model.Customer;
-import Service.CustomerService;
+
+
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,9 +13,25 @@ import java.util.List;
 public class CustomerController {
 
     private final CustomerService customerService;
+    private OrderClient orderClient;
 
-    public CustomerController(CustomerService customerService) {
+    public CustomerController(CustomerService customerService , OrderClient orderClient) {
+
         this.customerService = customerService;
+        this.orderClient = orderClient;
+    }
+
+
+    @GetMapping("/customers/orders")
+    public  List<OrderVal> getOrders(){
+        return orderClient.fetchOrders();
+    }
+
+
+    @PostMapping("/customers/orders")
+    public OrderVal createOrder(@RequestBody OrderVal newOrder){
+
+        return orderClient.createOrder(newOrder);
     }
 
     @GetMapping("/customers")

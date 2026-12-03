@@ -1,4 +1,5 @@
-package Model;
+package com.example2;
+
 
 
 import jakarta.persistence.Entity;

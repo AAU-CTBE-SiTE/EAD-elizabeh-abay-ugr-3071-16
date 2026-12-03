@@ -1,6 +1,9 @@
-Config\RestClientConfig.class
-Model\Customer.class
-Controller\CustomerController.class
-Repository\CustomerRepository.class
-com\example\App.class
-Service\CustomerService.class
+com\example\CustomerController.class
+com\example\Main.class
+com\example\OrderClient.class
+com\example\OrderVal.class
+com\example\CustomerService.class
+com\example\OrderClient$1.class
+com\example\RestClientConfig.class
+com\example\Customer.class
+com\example\CustomerRepository.class

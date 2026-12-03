@@ -1,12 +1,13 @@
-package Service;
+package com.example2;
 
-import Model.Order;
+//package  com.example;
+
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
-import Repository.OrderRepository;
 
 @Service
 public class OrderService {
@@ -17,17 +18,38 @@ public class OrderService {
         this.orderRepository = orderRepository;
     }
 
-    public List<Order> getAllOrders() {
-        return orderRepository.findAll();
+
+    private OrderVal toOrderVal(Order order) {
+        return new OrderVal(
+                order.getId(),
+                order.getAmount(),
+                order.getCustomerId(),
+                order.getTotalPrice()
+        );
     }
 
-    public Order getOrderById(int id) {
+    public List<OrderVal> getAllOrders() {
+        return orderRepository.findAll().stream()
+                .map(order -> toOrderVal(order))
+                .toList();
+    }
+
+
+    public OrderVal getOrderById(int id) {
         Optional<Order> orderOptional = orderRepository.findById(id);
-        return orderOptional.orElseGet(Order::new);
+        Order order = orderOptional.orElseGet(Order::new);
+        return toOrderVal(order);
     }
 
-    public Order createOrder(Order orderInfo) {
-        return orderRepository.save(orderInfo);
+    public OrderVal createOrder(OrderVal orderInfo) {
+        Order newOrder = new Order(
+                null,
+                orderInfo.amount,
+                orderInfo.customerId,
+                orderInfo.totalPrice
+        );
+        Order savedOrder = orderRepository.save(newOrder);
+        return toOrderVal(savedOrder);
     }
 
     public boolean deleteOrder(int id) {
@@ -38,13 +60,14 @@ public class OrderService {
         return false;
     }
 
-    public boolean updateOrder(int id, Order newOrderData) {
+    public boolean updateOrder(int id, OrderVal orderInfo) {
         Optional<Order> optionalOrder = orderRepository.findById(id);
         if (optionalOrder.isPresent()) {
+            Order newOrder = new Order(orderInfo.id , orderInfo.amount , orderInfo.customerId , orderInfo.totalPrice);
             Order order = optionalOrder.get();
-            order.setAmount(newOrderData.getAmount());
-            order.setCustomerId(newOrderData.getCustomerId());
-            order.setTotalPrice(newOrderData.getTotalPrice());
+            order.setAmount(newOrder.getAmount());
+            order.setCustomerId(newOrder.getCustomerId());
+            order.setTotalPrice(newOrder.getTotalPrice());
             orderRepository.save(order);
             return true;
         }
